@@ -1,5 +1,6 @@
 import { api } from './js/api.js';
 import { renderReport, renderError, renderEvaluation } from './js/render.js';
+import { startAmbient } from './js/background.js';
 
 const modules = {
   injection: { result: 'inject-result', input: "admin' OR 1=1--" },
@@ -12,6 +13,7 @@ const state = { configured: false, authenticated: false, ready: false, pending: 
 const dialog = document.getElementById('auth-dialog');
 const authForm = document.getElementById('auth-form');
 const announce = text => { document.getElementById('app-announcement').textContent = text; };
+startAmbient(document.getElementById('ambient-canvas'));
 
 function fitTitles() {
   for (const title of document.querySelectorAll('.fit-line')) {
