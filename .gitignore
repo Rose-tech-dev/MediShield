@@ -1,0 +1,14 @@
+backend/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.medishield/
+.env
+.env.*
+!.env.example
+logs/*
+!logs/.gitkeep
+coverage/
+backend/test-results/
+backend/playwright-report/

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9ff">
+  <meta name="description" content="MediShield — a local workbench for reviewing injection patterns, phishing indicators, sensitive data, and medical software inventories.">
+  <title>MediShield — Security Analysis</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><canvas id="ambient-canvas"></canvas></div>
+  <a class="skip-link" href="#toolkit">Skip to the toolkit</a>
+  <header class="site-header">
+    <a class="wordmark" href="#index" aria-label="MediShield home"><span class="brand-mark" aria-hidden="true">✳</span> MediShield</a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#index" data-view="index" aria-current="page">Overview</a>
+      <a href="#injection" data-engine="injection">Injection</a>
+      <a href="#phishing" data-engine="phishing">Phishing</a>
+      <a href="#data" data-engine="data">Data</a>
+      <a href="#sbom" data-engine="sbom">SBOM risk</a>
+      <a href="#full" data-engine="full">Full scan</a>
+    </nav>
+    <a class="header-cta" href="#toolkit" data-view="toolkit">Open toolkit <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section id="home" class="home-view" aria-labelledby="home-title">
+      <div class="home-shell">
+        <div class="hero-copy">
+          
+          <h1 id="home-title" class="hero-title">Make security<br><span class="hero-gradient">analysis intuitive.</span></h1>
+          <p class="hero-description">Review injection patterns, suspicious links, sensitive data, and medical software inventories in one focused workspace.</p>
+          <div class="hero-actions"><a class="hero-open" href="#toolkit">Open the toolkit <span aria-hidden="true">↗</span></a><span class="hero-footnote">Runs on your computer · No link visits</span></div>
+        </div>
+        <div class="hero-art" aria-label="Preview of the MediShield analysis workbench">
+          <div class="product-frame">
+            <div class="product-topbar"><span class="product-brand"><i>✳</i> MediShield</span><span class="product-search">⌕ &nbsp; Search your workspace</span><span class="product-avatar">M</span></div>
+            <div class="product-body"><aside class="product-side"><span class="side-caption">WORKSPACE</span><span class="side-active">◈ &nbsp; Overview</span><span>⌘ &nbsp; Injection scanner</span><span>↗ &nbsp; Phishing analyzer</span><span>◉ &nbsp; Data protection</span><span>▧ &nbsp; SBOM risk review</span><span class="side-caption side-bottom">EVIDENCE</span><span>▤ &nbsp; Evaluation</span></aside>
+              <div class="product-main"><div class="product-heading"><div><small>LOCAL WORKSPACE / EXAMPLE</small><h2>Review your input</h2></div><span class="product-pill"><i></i> Ready to scan</span></div>
+                <div class="product-grid"><div class="product-input"><span>INPUT PREVIEW</span><code>admin' OR 1=1--</code><div class="code-line"></div><div class="code-line short"></div><div class="product-control"><span>Injection scanner</span><b>Run analysis&nbsp; ↗</b></div></div><div class="product-finding"><span>EXAMPLE FINDING</span><div class="finding-orb">✳</div><strong>Review this pattern</strong><p>SQL-style syntax signal<br><small>Pattern match · Context matters</small></p></div></div>
+                <div class="product-footer"><span>◌ &nbsp; Inputs stay on this device</span><span>DEMO CONTENT ONLY</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-glow"></div>
+        </div>
+      </div>
+      <div class="trust-row"><span>ONE TOOLKIT, FOUR WAYS TO TAKE A CLOSER LOOK</span><div><b>01</b> Injection patterns</div><div><b>02</b> Phishing signals</div><div><b>03</b> Sensitive data</div><div><b>04</b> Medical software risk</div></div>
+      <section class="feature-section" aria-labelledby="features-title">
+        <div class="feature-heading"><div><p class="section-eyebrow">THE TOOLKIT</p><h2 id="features-title">Everything you need to<br>take a closer look.</h2></div><a href="#toolkit">See all tools <span aria-hidden="true">↗</span></a></div>
+        <div class="feature-grid">
+          <a class="feature-card feature-purple" href="#injection"><span class="feature-icon icon-purple">⌘</span><span class="feature-index">01 / INPUT</span><h3>Injection scanner</h3><p>Review text for recognizable injection syntax and inspect why a pattern was flagged.</p><span class="feature-link">Open scanner ↗</span></a>
+          <a class="feature-card feature-peach" href="#phishing"><span class="feature-icon icon-peach">↗</span><span class="feature-index">02 / LINKS</span><h3>Phishing analyzer</h3><p>Check URLs and messages for signals that may deserve a closer look. Links stay unvisited.</p><span class="feature-link">Analyze a link ↗</span></a>
+          <a class="feature-card feature-blue" href="#data"><span class="feature-icon icon-blue">◉</span><span class="feature-index">03 / PRIVACY</span><h3>Data protection</h3><p>Find likely personal identifiers and review them with sensitive values masked in previews.</p><span class="feature-link">Protect data ↗</span></a>
+          <a class="feature-card feature-purple" href="#sbom"><span class="feature-icon icon-purple">⌘</span><span class="feature-index">04 / SUPPLY CHAIN</span><h3>Medical software risk</h3><p>Review SBOM components and prioritize included vulnerability findings by device criticality.</p><span class="feature-link">Review an SBOM ↗</span></a>
+        </div>
+      </section>
+      <section class="closing-banner"><div><p class="section-eyebrow">READY WHEN YOU ARE</p><h2>Make your next review<br>a little more informed.</h2></div><a href="#toolkit">Open your workspace <span aria-hidden="true">↗</span></a></section>
+      <nav class="site-index" aria-label="Page index">
+        <span class="index-label">Index:</span>
+        <a href="#index">Overview</a><a href="#features">Features</a><a href="#toolkit">Workspace</a><a href="#evaluation">Evidence</a>
+        <a href="#injection">Injection</a><a href="#phishing">Phishing</a><a href="#data">Data protection</a><a href="#full">Full scan</a>
+      </nav>
+    </section>
+
+    <section id="toolkit" class="toolkit-view page-view" hidden aria-labelledby="toolkit-title">
+      <div class="workspace-heading"><div><p class="section-eyebrow">MEDISHIELD WORKSPACE</p><h2 id="toolkit-title" class="section-title">Your security workspace</h2><p>Choose a tool and review the signals in your input.</p></div></div>
+      <div class="toolkit-grid">
+        <aside class="engine-nav">
+          <p class="nav-label">YOUR TOOLS</p>
+          <nav aria-label="Scan modules">
+            <a href="#injection" data-engine="injection" aria-current="page">Injection scanner</a>
+            <a href="#phishing" data-engine="phishing">Phishing analyzer</a>
+            <a href="#data" data-engine="data">Data protection</a>
+            <a href="#sbom" data-engine="sbom">SBOM risk review</a>
+            <a href="#full" data-engine="full">Full scan</a>
+          </nav>
+          <a class="evaluation-link text-action" href="#evaluation">View evaluation <span aria-hidden="true">↗</span></a>
+        </aside>
+        <div class="workspace">
+          <section id="injection" class="scan-panel" aria-labelledby="injection-title">
+            <p class="module-number">01 / INJECTION SCANNER</p>
+            <h3 id="injection-title" class="module-title display">Read between the lines.</h3>
+            <p class="module-description">Review text for recognizable injection syntax. Findings need context.</p>
+            <form data-scan="injection" class="scan-form">
+              <label for="inject-input">TEXT TO ANALYZE</label>
+              <textarea id="inject-input" name="input" rows="5" maxlength="12000" required spellcheck="false" placeholder="Paste input to inspect…"></textarea>
+              <div class="field-tools"><output data-count-for="inject-input">0 / 12000</output><div><button type="button" data-example>Load example</button><button type="button" data-clear>Clear</button></div></div>
+              <div class="submit-row"><button class="run-button" type="submit">Run scan</button></div>
+            </form>
+          </section>
+          <section id="phishing" class="scan-panel" hidden aria-labelledby="phishing-title">
+            <p class="module-number">02 / PHISHING ANALYZER</p>
+            <h3 id="phishing-title" class="module-title display">Look beyond the link.</h3>
+            <p class="module-description">Review a URL, a message, or both. Links are analyzed locally and never visited.</p>
+            <form data-scan="phishing" class="scan-form">
+              <label for="phish-url">URL TO ANALYZE <span class="optional">(OPTIONAL)</span></label>
+              <input id="phish-url" name="url" type="text" maxlength="2048" spellcheck="false" placeholder="https://example.org">
+              <label for="phish-input">MESSAGE CONTENT <span class="optional">(OPTIONAL)</span></label>
+              <textarea id="phish-input" name="input" rows="4" maxlength="12000" spellcheck="false" placeholder="Or paste a suspicious message…"></textarea>
+              <div class="field-tools"><output data-count-for="phish-input">0 / 12000</output><div><button type="button" data-example>Load example</button><button type="button" data-clear>Clear</button></div></div>
+              <div class="submit-row"><button class="run-button" type="submit">Run scan</button></div>
+            </form>
+          </section>
+          <section id="data" class="scan-panel" hidden aria-labelledby="data-title">
+            <p class="module-number">03 / DATA PROTECTION</p>
+            <h3 id="data-title" class="module-title display">Keep the personal, private.</h3>
+            <p class="module-description">Find labeled identifiers and sensitive patterns. Detected values are redacted in previews.</p>
+            <form data-scan="data" class="scan-form">
+              <label for="data-input">TEXT TO ANALYZE</label>
+              <textarea id="data-input" name="input" rows="5" maxlength="12000" required spellcheck="false" placeholder="Use synthetic patient data for a demonstration…"></textarea>
+              <div class="field-tools"><output data-count-for="data-input">0 / 12000</output><div><button type="button" data-example>Load example</button><button type="button" data-clear>Clear</button></div></div>
+              <div class="submit-row"><button class="run-button" type="submit">Run scan</button></div>
+            </form>
+          </section>
+          <section id="sbom" class="scan-panel" hidden aria-labelledby="sbom-title">
+            <p class="module-number">04 / MEDICAL SOFTWARE SUPPLY CHAIN</p>
+            <h3 id="sbom-title" class="module-title display">Know what runs the care.</h3>
+            <p class="module-description">Review CycloneDX or SPDX JSON inventories. CycloneDX vulnerability findings are ranked using the device context you select. The file is processed locally and not saved.</p>
+            <form data-scan="sbom" class="scan-form">
+              <label for="sbom-file">SBOM JSON FILE <span class="optional">(OPTIONAL)</span></label>
+              <input id="sbom-file" type="file" accept=".json,.cdx.json,application/json" data-sbom-file>
+              <label for="sbom-input">OR PASTE SBOM JSON</label>
+              <textarea id="sbom-input" name="sbom" rows="7" maxlength="512000" spellcheck="false" placeholder='{"bomFormat":"CycloneDX","components":[],"vulnerabilities":[]}'></textarea>
+              <label for="sbom-criticality">DEVICE / SYSTEM CONTEXT</label>
+              <select id="sbom-criticality" name="device_criticality">
+                <option value="life_sustaining">Life-sustaining device</option>
+                <option value="clinical" selected>Clinical system</option>
+                <option value="clinical_support">Clinical support system</option>
+                <option value="administrative">Administrative system</option>
+              </select>
+              <div class="field-tools"><output data-count-for="sbom-input">0 / 512000</output><div><button type="button" data-example>Load example</button><button type="button" data-clear>Clear</button></div></div>
+              <p class="module-description sbom-note">Only vulnerabilities embedded in the SBOM are assessed. An empty vulnerability list does not mean the components are clear. Use an authorized, current SBOM from your inventory or scanner.</p>
+              <div class="submit-row"><button class="run-button" type="submit">Review SBOM</button></div>
+            </form>
+          </section>
+          <section id="full" class="scan-panel" hidden aria-labelledby="full-title">
+            <p class="module-number">05 / FULL SCAN</p>
+            <h3 id="full-title" class="module-title display">See the whole picture.</h3>
+            <p class="module-description">Run all three checks together. Provide text, a URL, or both.</p>
+            <form data-scan="full" class="scan-form">
+              <label for="full-url">URL TO ANALYZE <span class="optional">(OPTIONAL)</span></label>
+              <input id="full-url" name="url" type="text" maxlength="2048" spellcheck="false" placeholder="https://example.org">
+              <label for="full-input">TEXT TO ANALYZE <span class="optional">(OPTIONAL)</span></label>
+              <textarea id="full-input" name="input" rows="4" maxlength="12000" spellcheck="false" placeholder="Paste text or an input payload…"></textarea>
+              <div class="field-tools"><output data-count-for="full-input">0 / 12000</output><div><button type="button" data-example>Load example</button><button type="button" data-clear>Clear</button></div></div>
+              <div class="submit-row"><button class="run-button" type="submit">Run scan</button></div>
+            </form>
+          </section>
+        </div>
+      </div>
+      <div id="inject-result" class="scan-result" hidden aria-live="polite"></div>
+      <div id="phish-result" class="scan-result" hidden aria-live="polite"></div>
+      <div id="data-result" class="scan-result" hidden aria-live="polite"></div>
+      <div id="sbom-result" class="scan-result" hidden aria-live="polite"></div>
+      <div id="full-result" class="scan-result" hidden aria-live="polite"></div>
+      <footer class="toolkit-footer">
+        <button class="text-action" type="button" data-account>Unlock workspace</button>
+        <p>Pattern matches suggest areas to review. They do not confirm a vulnerability.</p>
+      </footer>
+    </section>
+
+    <section id="evaluation" class="evaluation-view page-view" hidden aria-labelledby="evidence-title">
+      <h2 id="evidence-title" class="section-title display fit-line">Evaluation</h2>
+      <div class="evidence-grid">
+        <div><p class="nav-label">MEASURED WITH LIMITS</p><p class="evidence-count display">61 cases.</p><a class="text-action" href="#toolkit">Back to the toolkit <span aria-hidden="true">↗</span></a></div>
+        <div class="evidence-details">
+          <h3 class="module-title display">Show the working.</h3>
+          <p class="evidence-copy">A versioned synthetic regression corpus tests benign text, suspicious syntax, and sensitive-data formats. These cases were visible during development. The results describe this corpus, not real-world accuracy.</p>
+          <div id="evaluation-table" aria-live="polite">Loading evaluation…</div>
+          <p class="evidence-copy">Phishing positives use a heuristic score of 25 or more. Scores are not probabilities. A clear result does not establish safety.</p>
+          <p class="evidence-note">Python engine · CLI tests · API safeguards · Browser workflows</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <button type="button" id="auth-close" class="dialog-close" aria-label="Close sign-in dialog">Close</button>
+    <p class="module-number">YOUR LOCAL WORKBENCH</p>
+    <h2 id="auth-title" class="auth-title display">Make it yours.</h2>
+    <p id="auth-description">Create an owner password to run scans. Use at least 12 characters.</p>
+    <form id="auth-form">
+      <label for="owner-password">OWNER PASSWORD</label>
+      <input type="password" id="owner-password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+      <div id="confirm-field"><label for="owner-confirm">CONFIRM PASSWORD</label><input type="password" id="owner-confirm" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+      <p id="auth-error" class="form-error" role="alert"></p>
+      <button type="submit" class="run-button" id="auth-submit">Create password</button>
+    </form>
+  </dialog>
+  <p class="sr-only" id="app-announcement" role="status" aria-live="polite"></p>
+  <noscript><p class="noscript">Enable JavaScript to use MediShield's local analysis tools.</p></noscript>
+</body>
+</html>

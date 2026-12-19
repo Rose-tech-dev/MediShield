@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-02T15:39:51.165794+00:00",
+  "dataset_version": 1,
+  "dataset_sha256": "af45fb7c4856a8b887371cd6563b9892cda51c15c9bc6a9509bb9a301f933e72",
+  "scope": "Synthetic, labeled regression examples. Measures this corpus only; not a real-world security benchmark.",
+  "phishing_positive_threshold": 25,
+  "total_cases": 61,
+  "modules": {
+    "injection": {
+      "cases": 22,
+      "tp": 10,
+      "tn": 2,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "false_positive_rate": 0.8333,
+      "mean_ms": 0.143,
+      "failed_case_ids": [
+        "inj-benign-name",
+        "inj-benign-ampersand",
+        "inj-benign-label",
+        "inj-benign-apostrophe",
+        "inj-benign-parentheses",
+        "inj-benign-semicolon",
+        "inj-benign-id",
+        "inj-benign-instructions",
+        "inj-benign-quote",
+        "inj-benign-command-word"
+      ]
+    },
+    "phishing": {
+      "cases": 18,
+      "tp": 8,
+      "tn": 4,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.5714,
+      "recall": 1.0,
+      "f1": 0.7273,
+      "false_positive_rate": 0.6,
+      "mean_ms": 0.085,
+      "failed_case_ids": [
+        "phish-benign-roster",
+        "phish-benign-urgent",
+        "phish-benign-training",
+        "phish-benign-records",
+        "phish-benign-password",
+        "phish-benign-brand-subdomain"
+      ]
+    },
+    "data": {
+      "cases": 21,
+      "tp": 8,
+      "tn": 1,
+      "fp": 6,
+      "fn": 6,
+      "precision": 0.5714,
+      "recall": 0.5714,
+      "f1": 0.5714,
+      "false_positive_rate": 0.8571,
+      "mean_ms": 0.097,
+      "failed_case_ids": [
+        "data-benign-patient",
+        "data-benign-records",
+        "data-benign-number",
+        "data-benign-date",
+        "data-benign-card",
+        "data-benign-heading",
+        "data-mrn-hyphen",
+        "data-patient-id",
+        "data-mrn-slash",
+        "data-diagnosis",
+        "data-insurance",
+        "data-staff"
+      ]
+    }
+  }
+}

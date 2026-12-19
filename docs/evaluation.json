@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-19T18:37:13.065042+00:00",
+  "dataset_version": 1,
+  "dataset_sha256": "af45fb7c4856a8b887371cd6563b9892cda51c15c9bc6a9509bb9a301f933e72",
+  "scope": "Synthetic, labeled regression examples. Measures this corpus only; not a real-world security benchmark.",
+  "phishing_positive_threshold": 25,
+  "total_cases": 61,
+  "modules": {
+    "injection": {
+      "cases": 22,
+      "tp": 10,
+      "tn": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "mean_ms": 0.047,
+      "failed_case_ids": []
+    },
+    "phishing": {
+      "cases": 18,
+      "tp": 8,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "mean_ms": 0.36,
+      "failed_case_ids": []
+    },
+    "data": {
+      "cases": 21,
+      "tp": 14,
+      "tn": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "mean_ms": 0.36,
+      "failed_case_ids": []
+    }
+  }
+}

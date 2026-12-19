@@ -1,0 +1,6 @@
+# MediShield Toolkit
+# Core engines use only Python standard library.
+# Uncomment if you later add advanced features:
+
+# cryptography>=42.0.0
+# requests>=2.31.0
