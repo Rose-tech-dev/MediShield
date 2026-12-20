@@ -34,6 +34,7 @@ const sbomSchema = z.object({
 const combinedSchema = z.object({ input: text.optional(), url: url.optional() }).strict().refine(value => value.input || value.url, 'Provide text or a URL.');
 const passwordSchema = z.object({ password: z.string().min(12).max(128).refine(value => value.trim().length >= 12, 'Use at least 12 non-padding characters.') }).strict();
 const asyncRoute = handler => (req, res, next) => Promise.resolve(handler(req, res)).catch(next);
+const isVercelRuntime = Boolean(process.env.VERCEL);
 function validate(schema) {
   return (req, res, next) => {
     const parsed = schema.safeParse(req.body);
@@ -51,7 +52,7 @@ async function createApp(config = {}) {
   const auth = await createAuthStore(config.dataDirectory || path.join(__dirname, '../.medishield'), config.apiKey);
   const runner = config.runner || createPythonRunner(config.scanner);
   app.disable('x-powered-by');
-  app.set('trust proxy', false);
+  app.set('trust proxy', isVercelRuntime ? 1 : false);
   app.use(helmet({
     strictTransportSecurity: false,
     contentSecurityPolicy: { directives: {
@@ -63,7 +64,11 @@ async function createApp(config = {}) {
   app.use((req, res, next) => {
     let hostname;
     try { hostname = new URL('http://' + req.headers.host).hostname; } catch {}
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(hostname)) return res.status(403).json({ error: 'This service accepts local hostnames only.', code: 'INVALID_HOST' });
+    const allowedHosts = String(process.env.MEDISHIELD_ALLOWED_HOSTS || '').split(',').map(value => value.trim()).filter(Boolean);
+    const isLocalHost = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(hostname);
+    const isVercelHost = isVercelRuntime && typeof hostname === 'string' &&
+      (hostname.endsWith('.vercel.app') || hostname.endsWith('.vercel.sh') || allowedHosts.includes(hostname));
+    if (!isLocalHost && !isVercelHost) return res.status(403).json({ error: 'This service accepts local hostnames only.', code: 'INVALID_HOST' });
     const expectedOrigin = req.protocol + '://' + req.headers.host;
     const publicNavigation = ['GET', 'HEAD'].includes(req.method) &&
       req.headers['sec-fetch-mode'] === 'navigate' && req.headers['sec-fetch-dest'] === 'document' &&
@@ -141,4 +146,22 @@ async function createApp(config = {}) {
   app.locals.close = () => runner.close();
   return app;
 }
-module.exports = { createApp };
+let vercelAppPromise;
+async function vercelHandler(req, res) {
+  if (!vercelAppPromise) {
+    const dataDirectory = process.env.MEDISHIELD_DATA_DIR ||
+      (isVercelRuntime ? '/tmp/medishield' : path.join(__dirname, '../.medishield'));
+    vercelAppPromise = createApp({
+      dataDirectory,
+      apiKey: process.env.MEDISHIELD_API_KEY,
+    }).catch(error => {
+      vercelAppPromise = undefined;
+      throw error;
+    });
+  }
+  const app = await vercelAppPromise;
+  return app(req, res);
+}
+
+module.exports = vercelHandler;
+module.exports.createApp = createApp;
